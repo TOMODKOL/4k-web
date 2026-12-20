@@ -1,0 +1,260 @@
+/* 4K - galerie pres celou obrazovku (v1, 8. 12. 2026) - nacita web/galerie/4K-galerie.js
+   Navrh: Design "Detail produktu 4K", plochy GalerieDesktop a GalerieMobil.
+   Pocitac: bile pozadi, horni lista (nazev, pocitadlo, zavrit), nahledy ve sloupci vlevo,
+   velka fotka, kulate sipky s sipkou FK Screamer.
+   Mobil (do 767 px): bez nahledu, pod fotkou carky podle poctu fotek, listovani prstem. */
+
+#PDGallery.bs-dialog {
+  --k4-cerna: #231F20;
+  --k4-seda: #5a5a5a;
+  --k4-linka: #e6e6e3;
+  --k4-zluta: #ffc524;
+  background: #ffffff !important;
+  color: var(--k4-cerna) !important;
+  font-family: GoodSans-Regular, Arial, sans-serif;
+}
+.bs-dialog-overlay { background: #ffffff !important; opacity: 1 !important; }
+
+/* modry ramecek (focus prohlizece, hlavne Safari) kolem sloupce nahledu a dalsich casti - skryt;
+   tlacitka sipek a krizek si ho pri ovladani klavesnici nechavaji */
+#PDGallery, #PDGallery dc-con, #PDGallery div, #PDGallery img { outline: none !important; }
+#PDGallery a { outline: none !important; -webkit-tap-highlight-color: transparent; }
+#PDGallery a:focus-visible span { box-shadow: 0 0 0 3px var(--k4-zluta); }
+
+/* horni lista: nazev vlevo */
+#PDGallery .header.galleryRow {
+  position: absolute; top: 0; left: 0; right: 0; height: 96px;
+  box-sizing: border-box; padding: 0 260px 0 40px;
+  display: flex; align-items: center; justify-content: flex-start;
+  border-bottom: 1px solid var(--k4-linka); background: #ffffff; z-index: 2;
+}
+#PDGallery .galleryName {
+  margin: 0; color: var(--k4-cerna) !important;
+  font-family: FKScreamer-Upright, Impact, sans-serif !important; font-weight: normal;
+  font-size: 34px !important; line-height: 1; text-transform: uppercase; text-align: left;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+}
+
+/* pocitadlo "2 / 9" vpravo nahore vedle krizku */
+#PDGallery .footer.galleryRow { position: absolute; top: 0; right: 120px; height: 96px; z-index: 3; display: flex; align-items: center; }
+#PDGallery .galleryPageNumbers {
+  color: var(--k4-cerna) !important;
+  font-family: FKScreamer-Upright, Impact, sans-serif !important;
+  font-size: 30px !important; line-height: 1; letter-spacing: .02em;
+}
+
+/* zavrit: cerne kolecko s krizkem */
+#PDGallery .closeButton {
+  position: absolute !important; top: 22px !important; right: 40px !important; left: auto !important;
+  width: 52px !important; height: 52px !important; padding: 0 !important;
+  border-radius: 50%; background: var(--k4-cerna) none !important; cursor: pointer; z-index: 4;
+  transition: background-color .15s;
+}
+#PDGallery .closeButton span { display: none !important; }
+#PDGallery .closeButton::before, #PDGallery .closeButton::after {
+  content: ""; position: absolute; left: 15px; top: 25px; width: 22px; height: 2px;
+  background: #ffffff; border-radius: 2px; transform: rotate(45deg);
+}
+#PDGallery .closeButton::after { transform: rotate(-45deg); }
+#PDGallery .closeButton:hover { background-color: var(--k4-zluta) !important; }
+#PDGallery .closeButton:hover::before, #PDGallery .closeButton:hover::after { background: var(--k4-cerna); }
+
+/* rozlozeni: sloupec nahledu vlevo, fotka vpravo */
+#PDGallery .contentRight {
+  order: -1; flex: 0 0 132px !important; width: 132px !important; max-width: 132px !important;
+  box-sizing: border-box; padding: 120px 0 24px 40px !important; background: transparent !important;
+  overflow-y: auto; scrollbar-width: none;
+}
+#PDGallery .contentRight::-webkit-scrollbar { display: none; }
+#PDGallery .contentLeft { flex: 1 1 auto !important; min-width: 0; padding-top: 96px; box-sizing: border-box; }
+#PDGallery .rightTable { display: block !important; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important; position: static !important; }
+#PDGallery .galleryButtonScrollTop, #PDGallery .galleryButtonScrollBottom { display: none !important; }
+#PDGallery .galleryOtherImagesVertical { width: 85px !important; height: auto !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; }
+#PDGallery .galleryOtherImagesVerticalContainer { display: flex !important; flex-direction: column; gap: 10px; width: 85px !important; height: auto !important; margin: 0 !important; top: auto !important; position: static !important; overflow: visible !important; }
+#PDGallery .galleryOtherImagesVerticalContainer .column { display: contents !important; }
+#PDGallery .galleryOtherImagesVerticalContainer img {
+  display: block !important; box-sizing: content-box; width: 72px !important; height: 72px !important;
+  margin: 0 !important; padding: 0 0 0 10px !important; object-fit: contain; background: #ffffff;
+  border: 0 !important; border-left: 3px solid transparent !important; border-radius: 0;
+  opacity: .45; cursor: pointer; transition: opacity .15s; outline: none !important; box-shadow: none !important;
+}
+/* BSSHOP sklada nahledy do sloupcu stridave (1,3,5 | 2,4,6) - vratit poradi fotek */
+#PDGallery .col2 .column:nth-child(1) img:nth-child(1){order:1}
+#PDGallery .col2 .column:nth-child(1) img:nth-child(2){order:3}
+#PDGallery .col2 .column:nth-child(1) img:nth-child(3){order:5}
+#PDGallery .col2 .column:nth-child(1) img:nth-child(4){order:7}
+#PDGallery .col2 .column:nth-child(1) img:nth-child(5){order:9}
+#PDGallery .col2 .column:nth-child(1) img:nth-child(6){order:11}
+#PDGallery .col2 .column:nth-child(1) img:nth-child(7){order:13}
+#PDGallery .col2 .column:nth-child(1) img:nth-child(8){order:15}
+#PDGallery .col2 .column:nth-child(1) img:nth-child(9){order:17}
+#PDGallery .col2 .column:nth-child(1) img:nth-child(10){order:19}
+#PDGallery .col2 .column:nth-child(1) img:nth-child(11){order:21}
+#PDGallery .col2 .column:nth-child(1) img:nth-child(12){order:23}
+#PDGallery .col2 .column:nth-child(1) img:nth-child(13){order:25}
+#PDGallery .col2 .column:nth-child(1) img:nth-child(14){order:27}
+#PDGallery .col2 .column:nth-child(1) img:nth-child(15){order:29}
+#PDGallery .col2 .column:nth-child(1) img:nth-child(16){order:31}
+#PDGallery .col2 .column:nth-child(1) img:nth-child(17){order:33}
+#PDGallery .col2 .column:nth-child(1) img:nth-child(18){order:35}
+#PDGallery .col2 .column:nth-child(1) img:nth-child(19){order:37}
+#PDGallery .col2 .column:nth-child(1) img:nth-child(20){order:39}
+#PDGallery .col2 .column:nth-child(2) img:nth-child(1){order:2}
+#PDGallery .col2 .column:nth-child(2) img:nth-child(2){order:4}
+#PDGallery .col2 .column:nth-child(2) img:nth-child(3){order:6}
+#PDGallery .col2 .column:nth-child(2) img:nth-child(4){order:8}
+#PDGallery .col2 .column:nth-child(2) img:nth-child(5){order:10}
+#PDGallery .col2 .column:nth-child(2) img:nth-child(6){order:12}
+#PDGallery .col2 .column:nth-child(2) img:nth-child(7){order:14}
+#PDGallery .col2 .column:nth-child(2) img:nth-child(8){order:16}
+#PDGallery .col2 .column:nth-child(2) img:nth-child(9){order:18}
+#PDGallery .col2 .column:nth-child(2) img:nth-child(10){order:20}
+#PDGallery .col2 .column:nth-child(2) img:nth-child(11){order:22}
+#PDGallery .col2 .column:nth-child(2) img:nth-child(12){order:24}
+#PDGallery .col2 .column:nth-child(2) img:nth-child(13){order:26}
+#PDGallery .col2 .column:nth-child(2) img:nth-child(14){order:28}
+#PDGallery .col2 .column:nth-child(2) img:nth-child(15){order:30}
+#PDGallery .col2 .column:nth-child(2) img:nth-child(16){order:32}
+#PDGallery .col2 .column:nth-child(2) img:nth-child(17){order:34}
+#PDGallery .col2 .column:nth-child(2) img:nth-child(18){order:36}
+#PDGallery .col2 .column:nth-child(2) img:nth-child(19){order:38}
+#PDGallery .col2 .column:nth-child(2) img:nth-child(20){order:40}
+#PDGallery .col3 .column:nth-child(1) img:nth-child(1){order:1}
+#PDGallery .col3 .column:nth-child(1) img:nth-child(2){order:4}
+#PDGallery .col3 .column:nth-child(1) img:nth-child(3){order:7}
+#PDGallery .col3 .column:nth-child(1) img:nth-child(4){order:10}
+#PDGallery .col3 .column:nth-child(1) img:nth-child(5){order:13}
+#PDGallery .col3 .column:nth-child(1) img:nth-child(6){order:16}
+#PDGallery .col3 .column:nth-child(1) img:nth-child(7){order:19}
+#PDGallery .col3 .column:nth-child(1) img:nth-child(8){order:22}
+#PDGallery .col3 .column:nth-child(1) img:nth-child(9){order:25}
+#PDGallery .col3 .column:nth-child(1) img:nth-child(10){order:28}
+#PDGallery .col3 .column:nth-child(1) img:nth-child(11){order:31}
+#PDGallery .col3 .column:nth-child(1) img:nth-child(12){order:34}
+#PDGallery .col3 .column:nth-child(1) img:nth-child(13){order:37}
+#PDGallery .col3 .column:nth-child(1) img:nth-child(14){order:40}
+#PDGallery .col3 .column:nth-child(1) img:nth-child(15){order:43}
+#PDGallery .col3 .column:nth-child(1) img:nth-child(16){order:46}
+#PDGallery .col3 .column:nth-child(1) img:nth-child(17){order:49}
+#PDGallery .col3 .column:nth-child(1) img:nth-child(18){order:52}
+#PDGallery .col3 .column:nth-child(1) img:nth-child(19){order:55}
+#PDGallery .col3 .column:nth-child(1) img:nth-child(20){order:58}
+#PDGallery .col3 .column:nth-child(2) img:nth-child(1){order:2}
+#PDGallery .col3 .column:nth-child(2) img:nth-child(2){order:5}
+#PDGallery .col3 .column:nth-child(2) img:nth-child(3){order:8}
+#PDGallery .col3 .column:nth-child(2) img:nth-child(4){order:11}
+#PDGallery .col3 .column:nth-child(2) img:nth-child(5){order:14}
+#PDGallery .col3 .column:nth-child(2) img:nth-child(6){order:17}
+#PDGallery .col3 .column:nth-child(2) img:nth-child(7){order:20}
+#PDGallery .col3 .column:nth-child(2) img:nth-child(8){order:23}
+#PDGallery .col3 .column:nth-child(2) img:nth-child(9){order:26}
+#PDGallery .col3 .column:nth-child(2) img:nth-child(10){order:29}
+#PDGallery .col3 .column:nth-child(2) img:nth-child(11){order:32}
+#PDGallery .col3 .column:nth-child(2) img:nth-child(12){order:35}
+#PDGallery .col3 .column:nth-child(2) img:nth-child(13){order:38}
+#PDGallery .col3 .column:nth-child(2) img:nth-child(14){order:41}
+#PDGallery .col3 .column:nth-child(2) img:nth-child(15){order:44}
+#PDGallery .col3 .column:nth-child(2) img:nth-child(16){order:47}
+#PDGallery .col3 .column:nth-child(2) img:nth-child(17){order:50}
+#PDGallery .col3 .column:nth-child(2) img:nth-child(18){order:53}
+#PDGallery .col3 .column:nth-child(2) img:nth-child(19){order:56}
+#PDGallery .col3 .column:nth-child(2) img:nth-child(20){order:59}
+#PDGallery .col3 .column:nth-child(3) img:nth-child(1){order:3}
+#PDGallery .col3 .column:nth-child(3) img:nth-child(2){order:6}
+#PDGallery .col3 .column:nth-child(3) img:nth-child(3){order:9}
+#PDGallery .col3 .column:nth-child(3) img:nth-child(4){order:12}
+#PDGallery .col3 .column:nth-child(3) img:nth-child(5){order:15}
+#PDGallery .col3 .column:nth-child(3) img:nth-child(6){order:18}
+#PDGallery .col3 .column:nth-child(3) img:nth-child(7){order:21}
+#PDGallery .col3 .column:nth-child(3) img:nth-child(8){order:24}
+#PDGallery .col3 .column:nth-child(3) img:nth-child(9){order:27}
+#PDGallery .col3 .column:nth-child(3) img:nth-child(10){order:30}
+#PDGallery .col3 .column:nth-child(3) img:nth-child(11){order:33}
+#PDGallery .col3 .column:nth-child(3) img:nth-child(12){order:36}
+#PDGallery .col3 .column:nth-child(3) img:nth-child(13){order:39}
+#PDGallery .col3 .column:nth-child(3) img:nth-child(14){order:42}
+#PDGallery .col3 .column:nth-child(3) img:nth-child(15){order:45}
+#PDGallery .col3 .column:nth-child(3) img:nth-child(16){order:48}
+#PDGallery .col3 .column:nth-child(3) img:nth-child(17){order:51}
+#PDGallery .col3 .column:nth-child(3) img:nth-child(18){order:54}
+#PDGallery .col3 .column:nth-child(3) img:nth-child(19){order:57}
+#PDGallery .col3 .column:nth-child(3) img:nth-child(20){order:60}
+#PDGallery .galleryOtherImagesVerticalContainer img:hover { opacity: 1; }
+#PDGallery .galleryOtherImagesVerticalContainer img.active { opacity: 1; border-left-color: var(--k4-cerna) !important; }
+
+/* hlavni fotka */
+#PDGallery .content1.galleryRow { height: calc(100vh - 96px) !important; box-sizing: border-box; padding: 24px 0; align-items: center; }
+#PDGallery .galleryMainImage, #PDGallery .galleryMainImgWrap { background: transparent !important; }
+#PDGallery img.galleryMainImg { max-height: calc(100vh - 96px - 48px) !important; max-width: 100% !important; width: auto !important; height: auto !important; object-fit: contain; }
+#PDGallery .buttonZoom { opacity: .6; }
+
+/* sipky: kulata tlacitka, sipka z pisma FK Screamer */
+#PDGallery .galleryButtonPrev, #PDGallery .galleryButtonNext {
+  flex: 0 0 104px !important; width: 104px !important; display: flex !important;
+  align-items: center; justify-content: center; background: transparent !important; text-decoration: none;
+}
+#PDGallery .galleryButtonPrev span, #PDGallery .galleryButtonNext span {
+  display: flex !important; align-items: center; justify-content: center;
+  width: 64px !important; height: 64px !important; box-sizing: border-box; border-radius: 50%;
+  border: 2px solid var(--k4-linka); background: #ffffff none !important; color: var(--k4-cerna);
+  transition: background-color .15s, border-color .15s;
+}
+#PDGallery .galleryButtonPrev span::before, #PDGallery .galleryButtonNext span::before {
+  content: "\2192"; display: block; font-family: FKScreamer-Upright, Impact, sans-serif;
+  font-size: 36px; line-height: 1; transform: translateY(-.17em);
+}
+#PDGallery .galleryButtonPrev span::before { transform: translateY(-.17em) scaleX(-1); }
+#PDGallery .galleryButtonPrev:hover span, #PDGallery .galleryButtonNext:hover span { background-color: var(--k4-zluta) !important; border-color: var(--k4-zluta); }
+
+/* mobil */
+/* mobil na vysku i na sirku (telefon otoceny na sirku ma sirku pres 767 px, proto i podle vysky) */
+@media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+  #PDGallery .contentRight { flex: 0 0 0 !important; width: 0 !important; max-width: 0 !important; padding: 0 !important; overflow: visible; }
+  #PDGallery .rightTable { display: none !important; }
+  #PDGallery .contentLeft { padding-top: 72px; display: flex !important; flex-direction: column; justify-content: center; }
+  #PDGallery .header.galleryRow { position: static; height: auto; padding: 16px 16px 0; border: 0; order: 3; background: transparent; }
+  #PDGallery .galleryName { font-size: 28px !important; white-space: normal; }
+  #PDGallery .footer.galleryRow { top: 0; left: 16px; right: auto; height: 72px; }
+  #PDGallery .galleryPageNumbers { font-size: 28px !important; }
+  #PDGallery .closeButton { top: 12px !important; right: 16px !important; width: 48px !important; height: 48px !important; }
+  #PDGallery .closeButton::before, #PDGallery .closeButton::after { left: 13px; top: 23px; }
+  #PDGallery .content1.galleryRow { flex: 0 0 auto !important; height: auto !important; padding: 0; order: 1; position: relative; }
+  #PDGallery .galleryMainImage, #PDGallery .galleryMainImgWrap { flex: 0 0 auto !important; height: auto !important; width: 100% !important; }
+  #PDGallery .content2.galleryRow, #PDGallery .header.galleryRow { flex: 0 0 auto !important; }
+  #PDGallery img.galleryMainImg { max-height: 60vh !important; width: 100% !important; }
+  #PDGallery .galleryButtonPrev, #PDGallery .galleryButtonNext { position: absolute; top: 0; bottom: 0; width: 30% !important; z-index: 2; }
+  #PDGallery .galleryButtonPrev { left: 0; } #PDGallery .galleryButtonNext { right: 0; }
+  /* na mobilu se listuje jen prstem: bez tukacich ploch (delaly modrou caru) a bez lupy BSSHOP (tuknuti fotku obri zvetsilo) */
+  #PDGallery .galleryButtonPrev, #PDGallery .galleryButtonNext, #PDGallery .buttonZoom, #PDGallery .zoomContainerWrap { display: none !important; }
+  /* carky misto nahledu */
+  #PDGallery .content2.galleryRow { display: block !important; order: 2; height: auto !important; padding: 20px 16px 0; }
+  #PDGallery .galleryButtonScrollLeft, #PDGallery .galleryButtonScrollRight { display: none !important; }
+  #PDGallery .galleryOtherImagesHorizontal { display: block !important; width: auto !important; height: auto !important; overflow: visible !important; }
+  #PDGallery .galleryOtherImagesHorizontalContainer { display: flex !important; gap: 4px; width: auto !important; left: auto !important; position: static !important; }
+  #PDGallery .galleryOtherImagesHorizontalContainer img {
+    flex: 1 1 0; display: block !important; width: auto !important; min-width: 0; height: 3px !important;
+    margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 2px;
+    background: var(--k4-linka); object-position: -9999px 0; opacity: 1;
+  }
+  #PDGallery .galleryOtherImagesHorizontalContainer img.active { background: var(--k4-cerna); }
+}
+
+/* plynule listovani prstem (4K-galerie.js): pas se tremi fotkami pres hlavni fotku */
+#PDGallery .k4-pas { position: absolute; inset: 0; overflow: hidden; z-index: 1; touch-action: pan-y pinch-zoom; }
+#PDGallery .k4-pas-in { position: absolute; inset: 0; will-change: transform; }
+#PDGallery .k4-pas-in img { position: absolute; top: 0; width: 100%; height: 100%; object-fit: contain; background: #ffffff; -webkit-user-drag: none; user-select: none; }
+#PDGallery.k4-svajp img.galleryMainImg { visibility: hidden; }
+#PDGallery.k4-svajp .galleryLoading { display: none !important; }
+
+/* telefon otoceny na sirku: fotka pres celou vysku displeje, nazev schovany, pocitadlo a krizek nad fotkou */
+@media (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
+  #PDGallery .contentLeft { padding-top: 0 !important; justify-content: flex-start; }
+  #PDGallery .header.galleryRow { display: none !important; }
+  #PDGallery .footer.galleryRow { position: absolute; top: 0; left: 16px; height: 56px; z-index: 5; }
+  #PDGallery .galleryPageNumbers { font-size: 22px !important; }
+  #PDGallery .closeButton { top: 8px !important; right: 16px !important; width: 40px !important; height: 40px !important; z-index: 6; }
+  #PDGallery .closeButton::before, #PDGallery .closeButton::after { left: 10px; top: 19px; width: 20px; }
+  #PDGallery .content1.galleryRow, #PDGallery .galleryMainImage, #PDGallery .galleryMainImgWrap { height: 100vh !important; height: 100dvh !important; }
+  #PDGallery img.galleryMainImg { max-height: 100vh !important; max-height: 100dvh !important; height: 100% !important; width: 100% !important; object-fit: contain; }
+  #PDGallery .content2.galleryRow { position: absolute; left: 0; right: 0; bottom: 10px; padding: 0 16px !important; z-index: 5; }
+}
