@@ -14,7 +14,7 @@
   st.textContent =
     'button.k4-zar{appearance:none;-webkit-appearance:none;background:none;border:0;margin:0;padding:0;font:inherit;font-size:15px;line-height:1.3;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;white-space:nowrap}' +
     '#BreadcrumbNavigation:has(.k4-zar){position:relative;padding-right:128px;box-sizing:border-box}#BreadcrumbNavigation button.k4-zar{position:absolute;right:0;top:0;line-height:17px}' +
-    '#PDMaster button.k4-zar{grid-column:2 / -1;grid-row:10;margin:10px 0 0;font-size:13px;line-height:1.4;color:#6a6a66;justify-self:start;align-self:start}' +
+    '#PDMaster button.k4-zar{position:relative;z-index:1;grid-column:2 / -1;grid-row:10;margin:10px 0 0;font-size:13px;line-height:1.4;color:#6a6a66;justify-self:start;align-self:start}' +
     '@media (max-width:899px){#PDMaster button.k4-zar{grid-column:1 / -1;grid-row:10;margin:20px 0 0;justify-self:end}}' +
     '.k4-zar-kos{clear:both;grid-column:1/-1;padding:14px 16px 18px}' +
     '.k4-zar-okno{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;overflow:auto;background:rgba(11,11,11,.8);padding:56px 12px 24px;box-sizing:border-box;text-align:center}' +
