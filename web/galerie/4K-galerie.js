@@ -31,6 +31,11 @@
     document.head.appendChild(sn);
   }
 
+  /* 30. 12. 2026: obsah kosiku pro Ecomail (opusteny kosik), jen se souhlasem a jen lidem z naseho e-mailu - viz 4K-kosik.js */
+  var sk = document.createElement('script');
+  sk.src = 'https://cdn.jsdelivr.net/gh/TOMODKOL/4k-web@' + verze + '/web/galerie/4K-kosik.js';
+  document.head.appendChild(sk);
+
   function $(s) { return document.querySelector('#PDGallery ' + s); }
   function mobil() {
     return window.matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 500px)').matches;
