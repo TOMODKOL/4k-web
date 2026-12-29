@@ -25,6 +25,11 @@
   var sz = document.createElement('script');
   sz.src = 'https://cdn.jsdelivr.net/gh/TOMODKOL/4k-web@' + verze + '/web/galerie/4K-zaruka.js';
   document.head.appendChild(sz);
+  if (/^\/registrace\//.test(location.pathname)) {
+    var sn = document.createElement('script');
+    sn.src = 'https://cdn.jsdelivr.net/gh/TOMODKOL/4k-web@' + verze + '/web/galerie/4K-newsletter.js';
+    document.head.appendChild(sn);
+  }
 
   function $(s) { return document.querySelector('#PDGallery ' + s); }
   function mobil() {
