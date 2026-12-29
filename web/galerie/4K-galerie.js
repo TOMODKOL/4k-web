@@ -21,6 +21,10 @@
   var lf = document.createElement('link');
   lf.rel = 'stylesheet'; lf.href = 'https://cdn.jsdelivr.net/gh/TOMODKOL/4k-web@' + verze + '/web/galerie/4K-filtr-aktivni.css';
   document.head.appendChild(lf);
+  /* 29. 12. 2026: odkaz Zakonna zaruka (oznameni EU) - viz 4K-zaruka.js */
+  var sz = document.createElement('script');
+  sz.src = 'https://cdn.jsdelivr.net/gh/TOMODKOL/4k-web@' + verze + '/web/galerie/4K-zaruka.js';
+  document.head.appendChild(sz);
 
   function $(s) { return document.querySelector('#PDGallery ' + s); }
   function mobil() {
